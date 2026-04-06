@@ -1,46 +1,91 @@
-Customer Segmentation & Persona Analytics
-🎯 Project Overview
-This project focuses on segmenting a customer base of 500 individuals using RFM (Recency, Frequency, Monetary) analysis. By applying Unsupervised Machine Learning, I identified distinct behavioral groups to help marketing teams transition from "one-size-fits-all" messaging to targeted, persona-based outreach.
+# 📊 Customer Segmentation & Persona Analytics
 
-🛠️ Tech Stack
-Language: Python 3.x
+## 🎯 Project Overview
+This project focuses on segmenting a customer base of 500 individuals using **RFM (Recency, Frequency, Monetary) analysis**. By applying **unsupervised machine learning**, distinct behavioral groups are identified to help marketing teams transition from a *one-size-fits-all* approach to targeted, persona-based outreach.
 
-Libraries: Pandas (Data Manipulation), Scikit-Learn (ML), Matplotlib/Seaborn (Visualization)
+---
 
-Model: K-Means Clustering
+## 🛠️ Tech Stack
+- **Language:** Python 3.x  
+- **Libraries:**  
+  - Pandas (Data Manipulation)  
+  - Scikit-learn (Machine Learning)  
+  - Matplotlib / Seaborn (Visualization)  
+- **Model:** K-Means Clustering  
+- **Evaluation:** Elbow Method (WCSS)
 
-Evaluation: Elbow Method (WCSS)
+---
 
-📂 Folder Structure
-notebooks/: Exploratory Data Analysis (EDA) and Elbow Method visualization.
+## 📂 Folder Structure
 
-src/: Production-ready Python script for automated clustering.
+├── notebooks/
+│ └── segmentation.ipynb # EDA and Elbow Method visualization
+├── src/
+│ └── clustering_model.py # Production-ready clustering script
+├── outputs/
+│ ├── segmented_customers.csv # Final dataset with persona labels
+│ └── plots/ # Visualizations
+└── README.md
 
-outputs/: Final segmented datasets and visualization plots.
 
-📈 Key Analysis Steps
-Data Normalization: Used StandardScaler to handle the variance between high-value Monetary data and low-value Frequency counts.
+---
 
-Optimal K Selection: Implemented the Elbow Method, identifying K=4 as the optimal number of clusters where the "inertia" drop began to level off.
+## 📈 Key Analysis Steps
 
-Persona Mapping: Translated mathematical clusters into business personas:
+### 1. Data Normalization
+Applied **StandardScaler** to normalize features and handle variance between:
+- High-value Monetary data  
+- Low-value Frequency counts  
 
-Champions: High frequency, recent engagement (Focus: Reward/Loyalty).
+### 2. Optimal K Selection
+Used the **Elbow Method (WCSS)** to determine the optimal number of clusters:
+- Identified **K = 4** as the optimal point where inertia reduction stabilizes  
 
-At-Risk: Formerly high-value, but no recent activity (Focus: Re-engagement).
+### 3. Persona Mapping
+Converted clusters into meaningful business personas:
 
-New Arrivals: High recency, low frequency (Focus: Onboarding).
+| Persona        | Description                                      | Strategy Focus        |
+|----------------|--------------------------------------------------|----------------------|
+| 🏆 Champions    | High frequency & recent engagement              | Rewards & Loyalty    |
+| ⚠️ At-Risk      | Previously high-value, now inactive             | Re-engagement        |
+| 🆕 New Arrivals | Recent customers with low frequency             | Onboarding           |
+| 💤 Hibernating  | Low engagement across all metrics               | Minimal spend        |
 
-Hibernating: Low engagement across all metrics (Focus: Minimum spend).
+---
 
-🚀 How to Run
-Navigate to the notebooks/ folder and run segmentation.ipynb to see the statistical analysis.
+## 🚀 How to Run
 
-Run the production script from the root directory:
+### 1. Run Notebook (EDA & Visualization)
+```bash
+cd notebooks
+jupyter notebook segmentation.ipynb
+2. Run Production Script
 
-Bash
+From the root directory:
+
 python src/clustering_model.py
-Check the outputs/ folder for the final CSV with assigned persona labels.
+3. View Outputs
 
+Check the outputs/ folder for:
+
+Final segmented dataset (CSV)
+Visualization plots
 💡 Business Outcome
-This segmentation allows for a 10-15% increase in marketing efficiency by identifying the "At-Risk" group before they churn and prioritizing "Champions" for high-ticket referrals.
+
+This segmentation strategy enables:
+
+10–15% increase in marketing efficiency
+Early identification of At-Risk customers
+Better prioritization of high-value Champions
+Improved ROI through targeted campaigns
+📌 Future Improvements
+Integrate real-time customer data pipelines
+Experiment with advanced clustering (DBSCAN, Hierarchical)
+Deploy model via API for marketing automation tools
+🤝 Contribution
+
+Feel free to fork this repo, raise issues, or submit pull requests for improvements.
+
+📜 License
+
+This project is licensed under the MIT License.
